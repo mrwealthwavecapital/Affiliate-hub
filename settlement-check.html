@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settlement Eligibility Quick-Check — Could Any of These Settlements Fit You?</title>
-<meta name="description" content="Answer four quick questions and see which of ten class-action settlements closing soon might fit you — with deadlines, proof needed, and the official filing link. Never a promise of eligibility: always check the official settlement site before filing.">
+<meta name="description" content="Answer four quick questions and see which of eleven class-action settlements closing soon might fit you — with deadlines, proof needed, and the official filing link. Never a promise of eligibility: always check the official settlement site before filing.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -70,12 +70,14 @@
 <a href="flapjax-reconciliation-playbook-unlock.html">Unlock: FLAPJAX Reconciliation Playbook ($9)</a>
 </nav>
 <h1>Settlement Eligibility Quick-Check</h1>
-<p class="tagline">Ten class-action settlements close between October 27 and November 29, 2026. Answer four questions and see which ones <strong>might</strong> fit you — this tool never promises eligibility. <strong>Always check the official settlement site before filing.</strong></p>
+<p class="tagline">Eleven class-action settlements close between October 27 and December 21, 2026. Answer four questions and see which ones <strong>might</strong> fit you — this tool never promises eligibility. <strong>Always check the official settlement site before filing.</strong></p>
 </header>
 <main>
 <div class="disclosure" role="note">
-<p><strong>Disclosure:</strong> This page is not legal advice and does not promise you are eligible for any settlement. Settlement administrators decide eligibility on the official site's rules, not this page's. Settlement data checked October 25, 2026; deadlines and terms change. Class actions typically pay 6–18 months after filing — this is 2027 money, not fast cash.</p>
+<p><strong>Disclosure:</strong> This page is not legal advice and does not promise you are eligible for any settlement. Settlement administrators decide eligibility on the official site's rules, not this page's. Settlement data checked October 25, 2026 (Apple Siri AI settlement checked November 26, 2026); deadlines and terms change. Class actions typically pay 6–18 months after filing — this is 2027 money, not fast cash.</p>
 </div>
+
+<p class="tool-callout"><strong>Apple Siri AI settlement — claims close Dec 21, 2026.</strong> If you bought an iPhone 15 Pro or iPhone 16 model in the US between Jun 10, 2024 and Mar 29, 2025, the payout is $25 per device to start, up to $95, with class counsel estimating at least $61. File at <a href="https://SmartphoneAISettlement.com">SmartphoneAISettlement.com</a>. Pick “I bought an iPhone 15 Pro or iPhone 16 model” in the check below to test your fit — or have a person check it for you on <a href="https://contra.com/s/mbFk3BO3-i-will-check-if-you-fit-a-settlement-or-claim-deadline">Contra ($50, 1-day delivery)</a>.</p>
 
 <section class="tool-box" aria-label="Settlement check">
 <div class="field-row">
@@ -97,6 +99,7 @@
 <option value="transunion">I got a notice about a bankruptcy remark on my TransUnion report</option>
 <option value="fairchild">I was a patient at Fairchild Medical Center (Yreka, CA)</option>
 <option value="levoit">I bought a Levoit air purifier or replacement filter</option>
+<option value="siri">I bought an iPhone 15 Pro or iPhone 16 model (June 2024–March 2025)</option>
 <option value="none">None of these happened to me</option>
 </select>
 </div>
@@ -107,7 +110,7 @@
 <div class="field-row">
 <label for="event-date">3. When did it happen? (approximate is fine)</label>
 <input type="date" id="event-date">
-<p class="hint">Used only to check date windows, e.g. AMN covers Dec 2022–Aug 2026 and Levoit covers Aug 29, 2019–Aug 4, 2023. Leave blank if you are not sure.</p>
+<p class="hint">Used only to check date windows, e.g. AMN covers Dec 2022–Aug 2026, Levoit covers Aug 29, 2019–Aug 4, 2023, and Siri AI covers Jun 10, 2024–Mar 29, 2025. Leave blank if you are not sure.</p>
 </div>
 <div class="field-row">
 <label for="proof">4. Do you have proof or a notice?</label>
@@ -127,7 +130,7 @@
 <section id="results" class="tool-box results" hidden aria-live="polite"></section>
 
 <section>
-<h2>All ten settlements at a glance</h2>
+<h2>All eleven settlements at a glance</h2>
 <table>
 <thead><tr><th>Settlement</th><th>Deadline</th><th>Payout</th><th>Proof needed</th></tr></thead>
 <tbody>
@@ -141,6 +144,7 @@
 <tr><td>Levoit air purifiers — Sen v. Vesync</td><td>Nov 3, 2026</td><td>$10 digital payment</td><td>Yes — proof of purchase showing the original purchase date</td></tr>
 <tr><td>Dr. Squatch — settlement</td><td>Nov 27, 2026</td><td>Unknown — details not verified</td><td>Unknown — verify on the official site</td></tr>
 <tr><td>Equifax — hard-inquiry settlement</td><td>Nov 29, 2026</td><td>Unknown — details not verified</td><td>Unknown — verify on the official site</td></tr>
+<tr><td>Apple Siri AI — Landsheft v. Apple</td><td>Dec 21, 2026</td><td>$25 per device base, up to $95 cap; class counsel estimates at least $61</td><td>Serial number, or Apple Account email + phone</td></tr>
 </tbody>
 </table>
 <p><strong>Two of these (Dr. Squatch and Equifax) are flagged "details not verified"</strong> — their details were never verified in the source research. Do not file on the basis of this page alone; verify on the official settlement site first.</p>
@@ -178,6 +182,8 @@ const SETTLEMENTS = [
     match(a) { if (a.event !== "fairchild") return null; if (a.state !== "CA") return { why: "This settlement covers about 1,000 California citizens whose information Fairchild disclosed — it is a closed list and every member was mailed a postcard notice." }; return { ok: true }; } },
   { id: "levoit", name: "Levoit air purifiers — Sen v. Vesync", deadline: "2026-11-03", payout: "$10 digital payment (reduced pro-rata only if valid claims exceed the $15M cap)", proof: "YES — proof of purchase showing the original purchase date, every claim", filingLink: "https://LAPSettlement.com", filingNote: "Buyers who purchased directly from levoit.com/app are EXCLUDED (arbitration waiver). Fairness hearing Feb 17, 2027 — payout is 2027 money.", state: "US", verified: true,
     match(a) { if (a.event !== "levoit") return null; if (a.levoitDirect) return { why: "Buyers who purchased directly from levoit.com or the Levoit app are excluded from this settlement (arbitration waiver)." }; if (a.date && (a.date < "2019-08-29" || a.date > "2023-08-04")) return { why: "This settlement covers Levoit Core or EverestAir purifiers/filters bought in the US between Aug 29, 2019 and Aug 4, 2023 — your date falls outside that window." }; if (a.proof === "no") return { why: "This settlement requires proof of purchase showing the original purchase date, for every claim. Without it, the claim cannot be filed." }; return { ok: true }; } },
+  { id: "siri", name: "Apple Siri AI — Landsheft v. Apple", deadline: "2026-12-21", payout: "$25 per device base, up to $95 cap — class counsel estimates at least $61", proof: "Serial number, or Apple Account email + phone", filingLink: "https://SmartphoneAISettlement.com", filingNote: "$250M settlement. Final approval hearing Feb 24, 2027 — payments are 2027 money.", state: "US", verified: true,
+    match(a) { if (a.event !== "siri") return null; if (a.date && (a.date < "2024-06-10" || a.date > "2025-03-29")) return { why: "The Siri AI class covers iPhone 15 Pro and iPhone 16 models bought in the US between Jun 10, 2024 and Mar 29, 2025 — your date falls outside that window." }; return { ok: true }; } },
 ];
 
 const UNVERIFIED = [
@@ -197,8 +203,8 @@ function check(answers) {
   const blocked = [];
   if (answers.state === "nonUS" || answers.event === "none") {
     return { matches: [], blocked: [], noneReason: answers.state === "nonUS"
-      ? "All ten settlements in this check are for people in the United States. If you live outside the US, none of them fit."
-      : "None of the ten settlements matches what you described. If something else happened to you — a different breach, a different purchase — it may belong to a settlement not listed here; the official settlement search sites are the place to check." };
+      ? "All eleven settlements in this check are for people in the United States. If you live outside the US, none of them fit."
+      : "None of the eleven settlements matches what you described. If something else happened to you — a different breach, a different purchase — it may belong to a settlement not listed here; the official settlement search sites are the place to check." };
   }
   for (const s of SETTLEMENTS) {
     const r = s.match(answers);
@@ -233,7 +239,7 @@ if (typeof document !== "undefined") {
       if (result.noneReason) {
         html += `<h2>No match from your answers</h2><p>${result.noneReason}</p>`;
       } else if (result.matches.length === 0) {
-        html += `<h2>No settlement fits from your answers</h2><p>Based on what you entered, none of the ten settlements looks like a fit. That is not a final answer — class membership turns on details this short check cannot see. If you received a notice or letter about a settlement, follow the instructions on that notice.</p>`;
+        html += `<h2>No settlement fits from your answers</h2><p>Based on what you entered, none of the eleven settlements looks like a fit. That is not a final answer — class membership turns on details this short check cannot see. If you received a notice or letter about a settlement, follow the instructions on that notice.</p>`;
       } else {
         html += `<h2>${result.matches.length} settlement${result.matches.length > 1 ? "s" : ""} might fit — check the official site before filing</h2>
         <p>This is a <strong>possible</strong> match, not a promise of eligibility. The settlement administrator decides eligibility on the official site's rules.</p>`;
