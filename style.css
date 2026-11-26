@@ -58,3 +58,12 @@ button:hover { filter: brightness(0.94); }
   td { border: none; border-bottom: 1px solid #eee; }
   td:last-child { border-bottom: none; }
 }
+
+/* --- Email capture (Brevo) --- */
+.ww-capture { background: #eef5ff; border: 1px solid #bcd6f5; border-left: 4px solid #0b5cab; border-radius: 12px; padding: 1rem 1.1rem; margin: 1.5rem 0; }
+.ww-capture h2 { margin-top: 0; }
+.ww-capture form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; }
+.ww-capture label { font-weight: 700; }
+.ww-capture input[type="email"] { font: inherit; padding: 0.6rem 0.7rem; border: 1px solid #b9c2cc; border-radius: 8px; background: #fff; flex: 1 1 220px; min-width: 0; }
+.ww-capture .input--hidden { display: none !important; }
+.ww-fineprint { font-size: 0.88rem; color: #444; margin: 0.5rem 0 0; flex-basis: 100%; }
