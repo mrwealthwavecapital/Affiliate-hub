@@ -140,23 +140,23 @@
   <section class="about">
     <h2>How this calculator works</h2>
     <ul>
-      <li><strong>Robinhood:</strong> stock sellable after 3 trading days (shown as ≈ 3 business days — weekends and market holidays shift it); cash withdrawable 30 days after your deposit; claim the stock within 60 days.</li>
+      <li><strong>Robinhood:</strong> stock sellable after 3 trading days (shown as ≈ 3 business days — weekends and market holidays shift it); cash withdrawable 60 days after you claim the stock (claim promptly — the clock runs from claiming, not from the deposit); claim the stock within 60 days.</li>
       <li><strong>Webull:</strong> deposit $100+ within 30 days of signup; shares post within ~10 days; claim in-app within 30 days of issue. The verified terms state no sell date or cash-withdrawal date, so none is shown.</li>
       <li><strong>Underdog:</strong> $10 in bonus entries credited ~72 hours after your $10 deposit; entries expire 14 days after crediting and are never withdrawable cash.</li>
       <li><strong>Polymarket US:</strong> $25 trading credit added within ~7 days of your $10 deposit; trading-only, never withdrawable as cash. The credit's expiry length differs across sources, so no expiry date is shown.</li>
     </ul>
-    <p>Where sources conflict — the Robinhood annual cap, the Webull reward size, the Polymarket credit expiry — the conflict is shown on the result, not smoothed over. Figures verified October 2026; <strong>verify live terms before acting</strong>.</p>
+    <p>Where sources conflict — the Robinhood annual cap, the Webull reward size, the Polymarket credit expiry — the conflict is shown on the result, not smoothed over. Figures verified October 2026, except Robinhood's withdrawal hold, corrected to 60 days on November 30, 2026 from Robinhood's own Tiered Referrals terms; <strong>verify live terms before acting</strong>.</p>
     <p class="tool-callout"><strong>Tool:</strong> the <a href="https://payhip.com/b/U8Mqf">Referral-Offer Cash-Out Tracker</a> ($19) keeps this ranking in a spreadsheet you can save, with a 20-row log that calculates the sellable and cash-out date for each referral.</p>
   </section>
 
   
 
-<p><em>Last checked: October 2026. Terms change — check live terms. This tool runs entirely in your browser: it makes no network requests and stores nothing.</em></p>
+<p><em>Last checked: November 30, 2026 (Robinhood hold corrected 30 → 60 days). Terms change — check live terms. This tool runs entirely in your browser: it makes no network requests and stores nothing.</em></p>
 
 <p class="tool-callout"><strong>Done for you:</strong> If a referral reward never arrived and you need the payment itself checked, I verify crypto payment receipts against the blockchain on Contra, from $50, 1-day delivery. <a href="https://contra.com/s/WUAsMFme-i-will-verify-any-crypto-payment-receipt-against-the-blockchain">Crypto receipt verification on Contra</a>.</p>
 </main>
 <footer>
-<p>Disclosure: I earn a commission if you sign up through my link. Offers checked October 2026; terms change — verify live terms before signing up.</p>
+<p>Disclosure: I earn a commission if you sign up through my link. Offers checked November 30, 2026; terms change — verify live terms before signing up.</p>
 <p><a href="free-found-money-kit.html">Free Found-Money Kit</a> — 3 checks, 10 minutes, $0.</p>
 <p><a href="index.html">Home</a> · <a href="robinhood-referral.html">Robinhood</a> · <a href="webull-vs-robinhood.html">Webull vs Robinhood</a> · <a href="underdog-california.html">Underdog in California</a> · <a href="polymarket-credit.html">Polymarket</a> · <a href="prediction-markets-compared.html">Prediction Markets Compared</a> · <a href="underdog-refer-a-friend.html">Underdog Refer-a-Friend</a> · <a href="prediction-markets-beginners.html">Prediction Markets Beginners</a> · <a href="free-offers-ranked.html">Free Offers Ranked</a> · <a href="bounties.html">Live Agent Bounties</a> · <a href="webull-referral-explained.html">Webull Referral</a> · <a href="polymarket-feeshare-vs-referral.html">Polymarket Fee-Share</a> · <a href="underdog-predict-explained.html">Underdog Predict</a> · <a href="cashout-calculator.html">Cash-Out Calculator</a> · <a href="referral-estimator.html">Reward Estimator</a> · <a href="settlement-check.html">Settlement Check</a> · <a href="underdog-best-ball.html">Best Ball</a> · <a href="referrals-to-100.html">Referrals to $100</a> · <a href="freelance-referral-side-income.html">Freelancer Referral Side Income</a> · <a href="referral-didnt-arrive.html">Bonus Didn't Arrive</a> · <a href="robinhood-claim-steps.html">Robinhood Claim Steps</a> · <a href="underdog-promo-code-vs-referral.html">Underdog Promo Code vs Referral</a> · <a href="webull-referral-timing.html">Webull Referral Timing</a></p>
 </footer>
@@ -165,6 +165,8 @@
  * Referral Cash-Out Calculator — date logic.
  *
  * Terms source: ~/workspace/income-plan/affiliate-research.md (Oct 2026).
+ * Robinhood withdrawal hold corrected Nov 30, 2026: 60 days from claiming,
+ * per Robinhood's own Tiered Referrals terms (was 30 days after deposit).
  * ONLY the figures in that research are used. Where sources conflict, the
  * conflict is shown to the user, never smoothed over. Nothing here is
  * financial advice; every result tells the user to verify live terms.
@@ -242,12 +244,12 @@ const PLATFORMS = {
         rows: [
           { label: "What you earn", value: this.reward, kind: "text" },
           { label: "Earliest you can sell the stock", value: fmtDate(sellable), note: "3 trading days after your deposit ≈ 3 business days. Weekends and market holidays shift it — this is an approximation, not the exchange calendar." },
-          { label: "Earliest you can withdraw cash", value: fmtDate(addDays(q, 30)), note: "30 calendar days after your deposit." },
+          { label: "Earliest you can withdraw cash", value: fmtDate(addDays(q, 60)), note: "60 calendar days after claiming. This calculator uses your deposit date as the earliest possible claim date — if you claim later, the date moves later by the same delay." },
           { label: "Claim the reward by", value: fmtDate(addDays(q, 60)), note: "You must claim the free stock within 60 days or it lapses." },
           { label: "Expiry of the reward itself", value: "No expiry stated once claimed", note: "The 60-day clock is the claim deadline, not a use-it-or-lose-it date on the stock." },
         ],
         explanation:
-          "Your free stock arrives once your deposit settles. You can sell it after 3 trading days, but the cash from the sale is only withdrawable 30 days after your deposit. Claim the stock within 60 days — after that the offer lapses. The stock itself, once claimed, has no expiry stated in the terms.",
+          "Your free stock arrives once your deposit settles. You can sell it after 3 trading days, but the cash from the sale is only withdrawable 60 days after you claim the stock — Robinhood's own Tiered Referrals terms count the 60 days from claiming, not from the deposit. Claim the stock within 60 days — after that the offer lapses. The stock itself, once claimed, has no expiry stated in the terms.",
         warnings: [
           "Figure conflict: the Sept 2026 milestone structure caps referrer rewards at $15,000/yr; older sources cite a $1,500/yr cap. The milestone structure is the newer figure — verify live terms.",
           "You must be a new customer, approved, with a linked bank and a settled deposit for the referral to count.",
@@ -271,7 +273,7 @@ const PLATFORMS = {
           { label: "Reward posts (approx.)", value: fmtDate(posts), note: "Rewards post within ~10 days of your deposit." },
           { label: "Claim the reward by", value: fmtDate(addDays(posts, 30)), note: "You must claim it in the app within 30 days of it being issued — about 40 days after your deposit. This is derived from the two stated windows, so verify live terms." },
           { label: "Earliest you can sell the shares", value: null, note: "Not stated in the verified Oct 2026 terms — check Webull's live terms before assuming any date." },
-          { label: "Earliest you can withdraw cash", value: null, note: "Not stated in the verified Oct 2026 terms — check Webull's live terms. Do not assume Robinhood's 3-day / 30-day windows apply here." },
+          { label: "Earliest you can withdraw cash", value: null, note: "Not stated in the verified Oct 2026 terms — check Webull's live terms. Do not assume Robinhood's 3-day / 60-day windows apply here." },
         ],
         explanation:
           "Deposit at least $100 within 30 days of signing up and your fractional shares post within about 10 days. You then have 30 days from issue to claim them in the app. The verified terms do not state a sell date or a cash-withdrawal date for these shares, so this calculator does not invent one.",

@@ -79,7 +79,7 @@
 </header>
 <main>
 <div class="disclosure" role="note">
-<p><strong>Disclosure:</strong> I earn a commission if you sign up through my link. Every figure below comes from research checked in October 2026. Where sources conflict, the conflict is shown as a range — <strong>verify live terms before acting</strong>. Nothing here is a promise of earnings.</p>
+<p><strong>Disclosure:</strong> I earn a commission if you sign up through my link. Every figure below comes from research checked in October 2026, except Robinhood's withdrawal hold, corrected to 60 days on November 30, 2026. Where sources conflict, the conflict is shown as a range — <strong>verify live terms before acting</strong>. Nothing here is a promise of earnings.</p>
 </div>
 
 <section class="tool-box" aria-label="Estimator">
@@ -126,7 +126,7 @@
 <li>Polymarket US: <a href="https://polymarket.us/join/stackbundlez" rel="sponsored">Join Polymarket US via my referral link</a> <span class="link-note">(Disclosure: I earn a commission if you sign up through my link.) 18+. Trading involves risk; only trade money you can afford to lose. If gambling stops being fun, call 1-800-GAMBLER.</span></li>
 </ul>
 <p>Also see the <a href="cashout-calculator.html">cash-out calculator</a> (when each reward becomes usable) and <a href="referrals-to-100.html">how many referrals it takes to make $100</a>.</p>
-<p><em>Last checked: October 2026. Terms change — check live terms. This tool runs entirely in your browser: it makes no network requests and stores nothing.</em></p>
+<p><em>Last checked: November 30, 2026 (Robinhood hold corrected 30 → 60 days). Terms change — check live terms. This tool runs entirely in your browser: it makes no network requests and stores nothing.</em></p>
 </section>
 </main>
 <footer>
@@ -161,7 +161,7 @@ const PLATFORMS = {
       rows.push({ label: "What this estimate does NOT do", value: "It does not add milestones together", note: "The research does not say whether milestones stack. If they do stack, the total would be higher than the single highest milestone shown above. Check Robinhood's live referral terms before counting on a total." });
       rows.push({ label: "Annual cap", value: "$15,000 per year (newer figure)", note: "Conflict flagged: older sources cite a $1,500/year cap. The milestone structure (Sept 2026) is the newer figure — verify live terms." });
       rows.push({ label: "What each friend gets", value: "A free stock, usually $5 (range $5–$200)", note: "Published odds: ~99% $5, 0.9% $10, 0.1% $200." });
-      rows.push({ label: "Cash-out path", value: "Stock sellable after 3 trading days; cash withdrawable 30 days after deposit; claim within 60 days", note: "The stock is real value, but it is not same-day cash." });
+      rows.push({ label: "Cash-out path", value: "Stock sellable after 3 trading days; cash withdrawable 60 days after claiming; claim within 60 days", note: "The stock is real value, but it is not same-day cash." });
       const next = MILESTONES.find((m) => m.at > n);
       return {
         rows,
@@ -186,7 +186,7 @@ const PLATFORMS = {
           { label: "Typical total", value: "About $" + typical.toLocaleString("en-US") + " in fractional shares", note: "About $3 per successful referral (about 98% of awarded shares are about $3)." },
           { label: "Theoretical range", value: "$" + (3 * n).toLocaleString("en-US") + " – $" + (300 * n).toLocaleString("en-US"), note: "Each referral's shares are worth $3–$300. The top of the range would need every referral to draw a high-value share — do not plan on it." },
           { label: "Conflicting figure", value: "Some sources say \u201cup to 20 free stocks\u201d", note: "Flagged, not used: the October 2026 research reports fractional shares typically worth about $3. Check Webull's live referral terms for the current campaign." },
-          { label: "Cash-out path", value: "Shares post within ~10 days; claim in-app within 30 days of issue", note: "Sell/withdraw timing was not stated in the verified October 2026 terms — check Webull's live terms; do not assume Robinhood's 3-day / 30-day windows." },
+          { label: "Cash-out path", value: "Shares post within ~10 days; claim in-app within 30 days of issue", note: "Sell/withdraw timing was not stated in the verified October 2026 terms — check Webull's live terms; do not assume Robinhood's 3-day / 60-day windows." },
         ],
         explanation: "With " + n + " qualifying referral" + (n > 1 ? "s" : "") + ", expect about $" + typical.toLocaleString("en-US") + " in fractional shares in total — roughly $3 each. The shares have real value, but each friend must open a standard brokerage account and deposit $100+ within 30 days, and prediction-only signups earn nothing.",
         warnings: [
