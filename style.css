@@ -64,6 +64,7 @@ button:hover { filter: brightness(0.94); }
 .ww-capture h2 { margin-top: 0; }
 .ww-capture form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.75rem; }
 .ww-capture label { font-weight: 700; }
-.ww-capture input[type="email"] { font: inherit; padding: 0.6rem 0.7rem; border: 1px solid #b9c2cc; border-radius: 8px; background: #fff; flex: 1 1 220px; min-width: 0; }
+.ww-capture input[type="email"] { font: inherit; font-size: 16px; min-height: 48px; padding: 0.6rem 0.7rem; border: 1px solid #b9c2cc; border-radius: 8px; background: #fff; flex: 1 1 220px; min-width: 0; }
 .ww-capture .input--hidden { display: none !important; }
+.ww-capture button[type="submit"] { min-height: 48px; }
 .ww-fineprint { font-size: 0.88rem; color: #444; margin: 0.5rem 0 0; flex-basis: 100%; }
